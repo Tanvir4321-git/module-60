@@ -1,0 +1,50 @@
+import { createBrowserRouter } from "react-router";
+import RootLayout from "../Layout/RootLayout";
+import Home from "../Pages/Home/Home";
+import Map from "../Pages/Map";
+import AuthLayout from "../Layout/AuthLayout";
+import Login from "../Pages/Authentication/Login";
+import Signup from "../Pages/Authentication/Signup";
+import PrivateROute from "../Components/PrivateROute";
+import BeARider from "../Pages/BeARider";
+
+
+
+ export  const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: RootLayout,
+    children:[
+        {
+          index: true,
+          Component:Home
+            
+        },
+        {
+         path:'/map',
+         Component:Map,
+         loader:()=>fetch('/ServiceCenter.json')
+        },
+        {
+          path: '/rider',
+          element:<PrivateROute>
+            <BeARider></BeARider>
+          </PrivateROute>
+        }
+    ]
+  },
+  {
+    path:'/',
+    Component:AuthLayout,
+    children:[
+      {
+        path:'/login',
+        Component:Login
+      },
+      {
+        path:'/signup',
+        Component:Signup
+      }
+    ]
+  }
+]);
