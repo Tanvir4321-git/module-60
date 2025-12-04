@@ -1,36 +1,34 @@
 import React from 'react';
-import "react-responsive-carousel/lib/styles/carousel.min.css"; 
 import { Carousel } from 'react-responsive-carousel';
-import  img1 from '/banner1.png'
-import  img2 from '/banner2.png'
-import  img3 from '/banner3.png'
+import "react-responsive-carousel/lib/styles/carousel.min.css";
+import bannerImg1 from '../../assets/banner/banner1.png';
+import bannerImg2 from '../../assets/banner/banner2.png';
+import bannerImg3 from '../../assets/banner/banner3.png';
 
 const Baner = () => {
     return (
-        <>
-            
-  <Carousel
 
- animationHandler="fade" 
-  autoPlay={true}
-  infiniteLoop={true}
-  interval={2000}
-  >
-                <div>
-                    <img src={img1}/>
-                 
+        <div className='z-50'>
+            <Carousel
+
+                autoPlay={true}
+                infiniteLoop={true}
+                interval={3000}
+                animationHandler="fade"
+
+
+            >
+                <div >
+                    <img src={bannerImg1} />
                 </div>
                 <div>
-                    <img src={img2} />
-                
+                    <img src={bannerImg2} />
                 </div>
                 <div>
-                    <img src={img3} />
-                  
+                    <img src={bannerImg3} />
                 </div>
             </Carousel>
-
-       </>
+        </div>
     );
 };
 

@@ -1,5 +1,6 @@
 import React from 'react';
-import Baner from './Baner';
+
+import Baner from './Baner'
 import HowItsWorks from './HowItsWorks';
 import OurServices from './OurServices';
 import OurBrands from './OurBrands';
@@ -11,7 +12,7 @@ const reviewsData=fetch('/Reviews.json').then(res=>res.json())
 const Home = () => {
     return (
         <div >
-        <Baner></Baner>
+     <Baner></Baner>
         <HowItsWorks></HowItsWorks>
         <OurServices></OurServices>
         <OurBrands></OurBrands>

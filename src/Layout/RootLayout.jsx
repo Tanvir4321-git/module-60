@@ -5,12 +5,12 @@ import Footer from '../Pages/Shared/Footer';
 
 const RootLayout = () => {
     return (
-        <div className='bg-amber-200 z-10'>
+        <div className='bg-[#eaeced]'>
             <Header></Header>
-           
 
-            <Outlet></Outlet>
-           
+            <main >
+                <Outlet></Outlet>
+            </main>
             <Footer></Footer>
         </div>
     );

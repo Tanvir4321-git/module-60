@@ -4,12 +4,13 @@ import useContextHook from '../../Components/CutomHooks/useContextHook';
 import GoggleLogin from './GoggleLogin';
 import { Link, useLocation, useNavigate } from 'react-router';
 import axios from 'axios';
+import useAxiosHook from '../../Components/CutomHooks/useAxiosHook';
 
 // aikhane photo url ager moto kore newa hoi ni aikahne amader file akare newa hoi akhon amader device theke kono img dile oita to onno kaw dekve na . tai img ta k akjaigai store kore oikhan theke newa lagse. amra imgbb te store korsi. img db theke akta api de oita env file a rekhe then imgbb host link nia kaj kora hoise axios dia
 
 
 const Signup = () => {
-
+const axioshook =useAxiosHook()
   const location=useLocation()
     const navigate=useNavigate()
 
@@ -31,12 +32,27 @@ const handlerRegister=(data)=>{
         const image_api_url= `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host}`
         axios.post(image_api_url,profileData)
         .then(res=>{
-          console.log(res.data.data.url)
+          const imageUrl=res.data.data.url
+
+// store user information
+const userinfo={
+  displayName:data.name,
+  email:data.email,
+  photoURL:imageUrl
+
+}
+
+axioshook.post('/users',userinfo)
+.then(res=>{
+  if(res.data.insertedId){
+    console.log('user created')
+  }
+})
          
       // firebase profile update 
           const updateProfile={
             displayName:data.name ,
-            photoURL:res.data.data.url
+            photoURL:imageUrl
           }
     profileUpdate(updateProfile)
     .then(()=>{

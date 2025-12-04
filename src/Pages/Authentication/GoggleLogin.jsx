@@ -2,22 +2,40 @@
 import React from 'react';
 import useContextHook from '../../Components/CutomHooks/useContextHook';
 import { useLocation, useNavigate } from 'react-router';
+import useAxiosHook from '../../Components/CutomHooks/useAxiosHook';
 
 
 
 const GoggleLogin = () => {
      const location=useLocation()
     const navigate=useNavigate()
+    const axioshook=useAxiosHook()
  
     const { GoglleLogin}=useContextHook()
     const handleGogglelogin=()=>{
      GoglleLogin()
      .then(data=>{
-         navigate(location.state||'/')
-        console.log(data.user)
+        
+       
+
+const userinfo={
+  displayName:data.user.displayName,
+  email:data.user.email,
+  photoURL:data.user.photoURL
+
+}
+
+axioshook.post('/users',userinfo)
+.then(res=>{
+  console.log('user created',res.data)
+     navigate(location.state||'/')
+  
+})
+
      })
      .catch(error=>{
         console.log(error.message)
+        
      })
 
     }
